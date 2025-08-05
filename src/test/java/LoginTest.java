@@ -21,7 +21,7 @@ public class LoginTest extends BaseTest {
         } catch (Exception e) {
             // Report the failure in ExtentReport
             if (BaseTest.logger != null) {
-                BaseTest.logger.fail("❌ Test failed due to unexpected exception: " + e.getMessage());
+                BaseTest.logger.fail("Test failed due to unexpected exception: " + e.getMessage());
                 BaseTest.logger.fail(e); // Full stack trace
             } else {
                 System.err.println("Extent logger not initialized: " + e.getMessage());
