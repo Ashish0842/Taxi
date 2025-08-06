@@ -1,17 +1,17 @@
 [
   {
-    "email": "wronguser@example.com",
-    "password": "WrongPass123",
-    "expectedError": "Incorrect password!"
+    "username": "wronguser",
+    "pin": "1234",
+    "expectedError": "Invalid user or PIN!"
   },
   {
-    "email": "empty@example.com",
-    "password": "",
-    "expectedError": "Password is required!"
+    "username": "validuser",
+    "pin": "",
+    "expectedError": "PIN is required!"
   },
   {
-    "email": "",
-    "password": "somepass",
-    "expectedError": "Email is required!"
+    "username": "",
+    "pin": "5678",
+    "expectedError": "Username is required!"
   }
 ]

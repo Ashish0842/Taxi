@@ -15,32 +15,15 @@ public class LoginScreenElements {
 
     @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.EditText\").instance(0)")
     @CacheLookup
-    public WebElement emailField;
+    public WebElement usernameField;
+
+    @AndroidFindBy(accessibility = "Sign In")
+    public WebElement signInButton;
 
     @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.EditText\").instance(1)")
     @CacheLookup
-    public WebElement passwordField;
-
-    @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.Button\").description(\"Login\")")
-    public WebElement loginButton;
-
-    @AndroidFindBy(xpath = "//*[@content-desc='Incorrect password!']/ancestor::android.view.View[1]")
-    public WebElement errorPopupContainer;
-
-    @AndroidFindBy(accessibility = "Incorrect password!")
-    public WebElement errorMessage;
-
-    @AndroidFindBy(accessibility = "Ok")
-    public WebElement errorOkButton;
-
-    @AndroidFindBy(accessibility = "Important Security Warning")
-    public WebElement warningHeading;
-
-    @AndroidFindBy(uiAutomator = "new UiSelector().descriptionContains(\"Stepmint/Mrmint will never ask\")")
-    public WebElement warningMessage;
+    public WebElement pinField;
 
     @AndroidFindBy(accessibility = "Continue")
     public WebElement continueButton;
-
-
 }

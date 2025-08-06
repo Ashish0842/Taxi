@@ -4,11 +4,13 @@ import com.aventstack.extentreports.markuputils.*;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Protocol;
 import com.aventstack.extentreports.reporter.configuration.Theme;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 import utils.*;
@@ -80,10 +82,31 @@ public class BaseTest {
         }
 
         try {
-            driver.findElement(By.id("com.android.permissioncontroller:id/permission_allow_button")).click();
-            Thread.sleep(5000);
-            driver.findElement(By.id("Continue")).click();
-            waitForElementClickable(driver, By.id("Continue"), 10).click();
+            WebElement notification_popup = driver.findElement(AppiumBy.id("com.android.permissioncontroller:id/permission_allow_button"));
+            notification_popup.click();
+
+            WebElement desclamier_button = driver.findElement(AppiumBy.accessibilityId("Continue"));
+            desclamier_button.click();
+
+            WebElement location_permission = driver.findElement(AppiumBy.id("com.android.permissioncontroller:id/permission_allow_foreground_only_button"));
+            location_permission.click();
+
+//*////*/*/*/*/*/*//*/*/*/*************//*/*//////////*******************////
+
+
+            WebElement usernameField = driver.findElement(By.xpath("//*[@class='android.widget.EditText']"));
+            usernameField.sendKeys("500000003");
+
+            WebElement signInButton = driver.findElement(By.xpath("//*[@contentDescription='Sign In']"));
+            signInButton.click();
+
+            WebElement pinField = driver.findElement(By.xpath("//*[@class='android.widget.EditText']"));
+            pinField.sendKeys("8899");
+
+            WebElement continueButton = driver.findElement(By.xpath("//*[@contentDescription='Continue']"));
+            continueButton.click();
+
+
         } catch (Exception e) {
             logger.info("Permission dialog or initial 'Continue' button not found or handled: " + e.getMessage());
         }
@@ -151,7 +174,7 @@ public class BaseTest {
                 .setAppPackage(ConfigLoader.get("appPackage"))
                 .setAppActivity(ConfigLoader.get("appActivity"))
                 .setAutomationName("UiAutomator2")
-                .setNoReset(false)
+                .setNoReset(true)
                 .setFullReset(true)
                 .amend("unicodeKeyboard", true)
                 .amend("resetKeyboard", true);
