@@ -11,6 +11,15 @@ import org.testng.Assert;
 import java.time.Duration;
 
 public class LoginScreenEvents extends LoginScreenElements {
+    public void clickSignInButton() {
+        wait.until(ExpectedConditions.elementToBeClickable(signInButton)).click();
+    }
+
+    public void enterUsername(String username) {
+        wait.until(ExpectedConditions.visibilityOf(usernameField)).click();
+        usernameField.clear();
+        usernameField.sendKeys(username);
+    }
 
     private final WebDriverWait wait;
 
@@ -23,7 +32,6 @@ public class LoginScreenEvents extends LoginScreenElements {
         try {
             logger.info("Entering username: " + username);
             wait.until(ExpectedConditions.visibilityOf(usernameField)).click();
-            usernameField.clear();
             usernameField.sendKeys(username);
 
             logger.info("Clicking Sign In button");

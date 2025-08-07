@@ -5,10 +5,14 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Protocol;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.TouchAction;
 import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.touch.offset.PointOption;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.ITestResult;
@@ -23,6 +27,7 @@ import java.net.URISyntaxException;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Date;
+import java.util.List;
 
 import static utils.WaitUtils.waitForElementClickable;
 
@@ -82,31 +87,22 @@ public class BaseTest {
         }
 
         try {
-            WebElement notification_popup = driver.findElement(AppiumBy.id("com.android.permissioncontroller:id/permission_allow_button"));
-            notification_popup.click();
+            if (driver != null) {
+                WebElement notification_popup = driver.findElement(AppiumBy.id("com.android.permissioncontroller:id/permission_allow_button"));
+                notification_popup.click();
+                
+                WebElement desclamier_button = driver.findElement(AppiumBy.accessibilityId("Continue"));
+                desclamier_button.click();
 
-            WebElement desclamier_button = driver.findElement(AppiumBy.accessibilityId("Continue"));
-            desclamier_button.click();
-
-            WebElement location_permission = driver.findElement(AppiumBy.id("com.android.permissioncontroller:id/permission_allow_foreground_only_button"));
-            location_permission.click();
-
-//*////*/*/*/*/*/*//*/*/*/*************//*/*//////////*******************////
-
-
-            WebElement usernameField = driver.findElement(By.xpath("//*[@class='android.widget.EditText']"));
-            usernameField.sendKeys("500000003");
-
-            WebElement signInButton = driver.findElement(By.xpath("//*[@contentDescription='Sign In']"));
-            signInButton.click();
-
-            WebElement pinField = driver.findElement(By.xpath("//*[@class='android.widget.EditText']"));
-            pinField.sendKeys("8899");
-
-            WebElement continueButton = driver.findElement(By.xpath("//*[@contentDescription='Continue']"));
-            continueButton.click();
-
-
+                WebElement location_permission = driver.findElement(AppiumBy.id("com.android.permissioncontroller:id/permission_allow_foreground_only_button"));
+                location_permission.click();
+                // Handle the initial "Continue" button if it exists
+                // This is to ensure that the app is ready for interaction
+                WebElement continueButton = driver.findElement(By.xpath("//*[@contentDescription='Continue']"));
+                continueButton.click();
+            } else {
+                logger.warning("AndroidDriver is null. Skipping permission dialogs and initial 'Continue' button handling.");
+            }
         } catch (Exception e) {
             logger.info("Permission dialog or initial 'Continue' button not found or handled: " + e.getMessage());
         }
@@ -174,8 +170,8 @@ public class BaseTest {
                 .setAppPackage(ConfigLoader.get("appPackage"))
                 .setAppActivity(ConfigLoader.get("appActivity"))
                 .setAutomationName("UiAutomator2")
-                .setNoReset(true)
-                .setFullReset(true)
+               // .setNoReset(true)   // noReset: true → Don’t reset app state between sessions.
+                .setFullReset(true)  //  FullReset: true → Reset full app uninstall reinstall.
                 .amend("unicodeKeyboard", true)
                 .amend("resetKeyboard", true);
 

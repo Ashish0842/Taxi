@@ -1,3 +1,4 @@
+// Removed misplaced field declaration
 package objects;
 
 import io.appium.java_client.pagefactory.AndroidFindBy;
@@ -13,8 +14,7 @@ public class LoginScreenElements {
         PageFactory.initElements(new AppiumFieldDecorator(driver), this);
     }
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.EditText\").instance(0)")
-    @CacheLookup
+    @AndroidFindBy(xpath = "//*[@class='android.widget.EditText']")
     public WebElement usernameField;
 
     @AndroidFindBy(accessibility = "Sign In")
