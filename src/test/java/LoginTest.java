@@ -6,7 +6,11 @@ public class LoginTest extends BaseTest {
     @Test
     public void validLogin() {
         LoginScreenEvents loginScreen = new LoginScreenEvents(BaseTest.getDriver());
-        // Example: perform only username entry (customize as needed)
-        loginScreen.enterUsername("500000003");
+
+        // Provide the Test data to the Event Section
+
+
+        // Replace 'null' with the appropriate object if needed
+        loginScreen.performLogin("500000003", logger);
     }
 }

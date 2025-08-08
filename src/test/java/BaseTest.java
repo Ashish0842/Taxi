@@ -27,9 +27,8 @@ import java.net.URISyntaxException;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Date;
-import java.util.List;
 
-import static utils.WaitUtils.waitForElementClickable;
+
 
 public class BaseTest {
 

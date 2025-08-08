@@ -15,15 +15,31 @@ public class LoginScreenElements {
     }
 
     @AndroidFindBy(xpath = "//*[@class='android.widget.EditText']")
-    public WebElement usernameField;
+    @CacheLookup
+    protected WebElement userNumb;
 
     @AndroidFindBy(accessibility = "Sign In")
     public WebElement signInButton;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.EditText\").instance(1)")
-    @CacheLookup
-    public WebElement pinField;
+    // ****//****//******* */ */
 
-    @AndroidFindBy(accessibility = "Continue")
-    public WebElement continueButton;
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"otpDigit0\")")
+    @CacheLookup
+    public WebElement otpField1;
+   
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"otpDigit1\")")
+    @CacheLookup
+    public WebElement otpField2;
+   
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"otpDigit2\")")
+    @CacheLookup
+    public WebElement otpField3;
+   
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"otpDigit3\")")
+    @CacheLookup
+    public WebElement otpField4;
+   
+
+    @AndroidFindBy(accessibility = "Verify")
+    public WebElement VerifyButton;
 }
