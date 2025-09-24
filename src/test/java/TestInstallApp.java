@@ -1,6 +1,8 @@
+import driver.DriverBaseTest;
 import org.testng.annotations.Test;
+import rider.BaseTest;
 
-public class TestInstallApp extends BaseTest {
+public class TestInstallApp extends DriverBaseTest {
 
     @Test
     public void launchAppTest() {

@@ -1,5 +1,5 @@
 // Removed misplaced field declaration
-package objects;
+package objects.rider;
 
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
@@ -23,21 +23,12 @@ public class LoginScreenElements {
 
     // ****//****//******* */ */
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"otpDigit0\")")
-    @CacheLookup
+    @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.EditText\")")
     public WebElement otpField1;
-   
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"otpDigit1\")")
-    @CacheLookup
-    public WebElement otpField2;
-   
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"otpDigit2\")")
-    @CacheLookup
-    public WebElement otpField3;
-   
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"otpDigit3\")")
-    @CacheLookup
-    public WebElement otpField4;
+
+
+    @AndroidFindBy(accessibility = "Continue")
+    public WebElement ContinueDisclaimer;
    
 
     @AndroidFindBy(accessibility = "Verify")

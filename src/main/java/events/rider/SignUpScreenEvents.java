@@ -1,11 +1,11 @@
-package events;
+package events.rider;
 
 import java.time.Duration;
 
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import io.appium.java_client.AppiumDriver;
-import objects.SignUpScreenElements;
+import objects.rider.SignUpScreenElements;
 
 public class SignUpScreenEvents extends SignUpScreenElements {
     

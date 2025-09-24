@@ -1,3 +1,4 @@
+package rider;
 
 import com.aventstack.extentreports.*;
 import com.aventstack.extentreports.markuputils.*;
@@ -5,20 +6,15 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Protocol;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.TouchAction;
 import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.nativekey.AndroidKey;
-import io.appium.java_client.android.nativekey.KeyEvent;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
-import io.appium.java_client.touch.offset.PointOption;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 import utils.*;
-
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Method;
@@ -37,15 +33,15 @@ public class BaseTest {
     public ExtentSparkReporter sparkReporter;
     public static ExtentReports extent;
     public static ExtentTest logger;
-    private static String reportPath;
+    public static String reportPath;
 
     // Updated ThreadLocal to AndroidDriver
-    private static ThreadLocal<AndroidDriver> threadDriver = new ThreadLocal<>();
+    public static ThreadLocal<AndroidDriver> threadDriver = new ThreadLocal<>();
 
     @BeforeTest
     public void beforeTestMethod() {
         String timeStamp = new SimpleDateFormat("dd-M-yyyy_hh-mm-ss").format(new Date());
-        reportPath = System.getProperty("user.dir") + File.separator + "reports" + File.separator + "AutomationReport_" + timeStamp + ".html";
+        reportPath = System.getProperty("user.dir") + File.separator + "reports" + File.separator + "riderReport_" + timeStamp + ".html";
 
         sparkReporter = new ExtentSparkReporter(reportPath);
         sparkReporter.config().setEncoding("utf-8");
@@ -163,16 +159,16 @@ public class BaseTest {
     public void setDriver() throws URISyntaxException, MalformedURLException {
         UiAutomator2Options options = new UiAutomator2Options()
                 .setPlatformName(ConfigLoader.get("platformName"))
-                .setPlatformVersion(ConfigLoader.get("platformVersion"))
-                .setDeviceName(ConfigLoader.get("device"))
+                .setPlatformVersion(ConfigLoader.get("driverplatformVersion2"))
+                .setDeviceName(ConfigLoader.get("driverdevice2"))
                 .setApp(ConfigLoader.get("appPath"))
                 .setAppPackage(ConfigLoader.get("appPackage"))
                 .setAppActivity(ConfigLoader.get("appActivity"))
                 .setAutomationName("UiAutomator2")
                // .setNoReset(true)   // noReset: true → Don’t reset app state between sessions.
-                .setFullReset(true)  //  FullReset: true → Reset full app uninstall reinstall.
-                .amend("unicodeKeyboard", true)
-                .amend("resetKeyboard", true);
+                .setFullReset(false)  //  FullReset: true → Reset full app uninstall reinstall.
+                .amend("unicodeKeyboard", false)
+                .amend("resetKeyboard", false);
 
         AndroidDriver driver = new AndroidDriver(service.getUrl(), options);
         threadDriver.set(driver);

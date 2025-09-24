@@ -1,4 +1,4 @@
-package objects;
+package objects.rider;
 
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.CacheLookup;

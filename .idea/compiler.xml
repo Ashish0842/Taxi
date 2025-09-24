@@ -9,10 +9,11 @@
         <module name="AppiumAutomation" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel target="21" />
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="AppiumAutomation" options="--add-opens jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED --add-opens jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED" />
+      <module name="AppiumAutomation" options="" />
     </option>
   </component>
 </project>

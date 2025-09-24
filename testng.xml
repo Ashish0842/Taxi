@@ -1,8 +1,17 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Appium Test Suite">
-    <test name="Mobile Tests">
-        <classes>
-            <class name="BaseTest"/>
-        </classes>
-    </test>
+<suite name="Appium Test Suite"  parallel="tests" >
+
+    <!-- Driver tests -->
+<test name="DriverHomeTest">
+    <packages>
+        <package name="driver"/>
+    </packages>
+</test>
+
+<!-- Rider tests -->
+<test name="BookRideTest">
+    <packages>
+        <package name="rider"/>
+    </packages>
+</test>
 </suite>
